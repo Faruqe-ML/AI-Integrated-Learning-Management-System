@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+background: #f4f6f9;
+color: #333;
+}
+
+.topbar {
+    display: flex;
+    width : 1350px;
+    align-items: center;
+    background-color: #0c3c78;
+    color: white;
+    padding: 0px 40px;
+
+
+}
+
+.topbar .logo {
+display: flex;
+align-items: center;
+background-color: white;
+width: 180px;
+
+
+}
+
+
+.topbar .title {
+  white-space: nowrap;        /* 👈 keeps text on one line */
+  color: white;
+  font-size: 20px;
+  font-weight: 200;
+  margin-left: 20px;
+}
+
+
+.topbar .logo img{
+    height: 50px;
+    margin-left: 30px;
+
+}
+
+.logo {
+    width: 100px;
+}
+.topbar strong{
+    color: #ffc907;
+}
+.topbar .user{
+    display: flex;
+    white-space: nowrap;
+    align-items: center;
+    margin-left: 600px;
+    gap: 10px;
+    width: 300px;
+
+}
+
+.topbar .user img {
+    width: 35px;          /* fixed width */
+    height: 35px;         /* fixed height */
+    border-radius: 50%;   /* make it circular */
+    object-fit: cover;    /* crop correctly inside circle */
+    display: block;
+
+
+}
+
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover{
+   transform: translateY(-15px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-title {
+    padding: 12px;
+    background: #002855;
+    color: white;
+    text-align: center;
+    font-weight: 500;
+}
+
+.container {
+    display: flex;
+    min-height: calc(100vh - 60px);
+}
+
+.sidebar {
+    width: 230px;
+    background: #fff;
+    padding: 15px 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar ul {
+    list-style: none;
+
+}
+
+.sidebar li {
+    padding: 10px 20px;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    transition: 0.3s;
+}
+
+.sidebar li:hover {
+background: #e6f0ff;
+border-left: 4px solid #0c3c78;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.accordion {
+  font-family: Arial, sans-serif;
+  margin-bottom: 8px;
+
+  border: #E8E8E8;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.accordion-content {
+  display: none; /* hidden by default */
+  padding: 0px 0px;
+  transition: max-height 1.5s ease;
+  border-radius: 0 0 5px 5px;
+
+}
+
+.accordion-content button {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+    cursor: pointer;   /* optional */
+
+}
+
+.accordion-arrow {
+  transition: transform 0.1s;
+}
+

@@ -1,0 +1,146 @@
+{% extends "HeritenceApp/base.html" %}
+{% load static %}
+
+{% block base_css %}
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/main-content.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/sidebar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/icard.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/admitcard.css' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+{% endblock %}
+
+{% block navbar %}
+{% include "HeritenceApp/navbar.html" %}
+{% endblock %}
+
+
+<div class="container">
+
+
+    {% block sidebar %}
+    {% include "HeritenceApp/sidebar.html" %}
+    {% endblock %}
+
+
+    {% block Admit-card %}
+
+    <main class="main-content">
+        <!-- Welcome Banner -->
+
+
+        <h2 class="title">Admit Card</h2>
+
+        <div class="student-info" style="
+    display: flex;
+    gap: 35px;
+    background: linear-gradient(135deg, #ffffff, #f8fafc);
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+    border: 1px solid #e2e8f0;
+">
+            <div class="photo-box" style="
+        flex-shrink: 0;
+        position: relative;
+    ">
+                <div style="
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, #f97316, #facc15);
+            border-radius: 28px;
+            z-index: 0;
+        "></div>
+                <img src="{{ student.profile_image.url }}" alt="Student Photo" style="
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            object-fit: contain;
+            border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            background: #f8fafc;
+            position: relative;
+            z-index: 1;
+        ">
+            </div>
+            <div class="details" style="
+        flex: 1;
+    ">
+                <div style="
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 12px 0;
+        ">
+                    <strong style="color: #1e293b; font-weight: 700; padding: 10px 0;">Name</strong>
+                    <span style="color: #334155; font-weight: 500; padding: 10px 0; border-bottom: 1px solid #e2e8f0;">: {{student.first_name}} {{student.last_name}}</span>
+
+                    <strong style="color: #1e293b; font-weight: 700; padding: 10px 0;">Program Name</strong>
+                    <span style="color: #334155; font-weight: 500; padding: 10px 0; border-bottom: 1px solid #e2e8f0;">: {{student.course}}</span>
+
+                    <strong style="color: #1e293b; font-weight: 700; padding: 10px 0;">Enrollment No.:</strong>
+                    <span style="color: #334155; font-weight: 500; padding: 10px 0; border-bottom: 1px solid #e2e8f0;">: {{student.enrollment_number}}</span>
+
+                    <strong style="color: #1e293b; font-weight: 700; padding: 10px 0;">Email:</strong>
+                    <span style="color: #334155; font-weight: 500; padding: 10px 0; border-bottom: 1px solid #e2e8f0;">: {{student.email}}</span>
+
+                    <strong style="color: #1e293b; font-weight: 700; padding: 10px 0;">Admission Session:</strong>
+                    <span style="color: #334155; font-weight: 500; padding: 10px 0; border-bottom: 1px solid #e2e8f0;">: Jul24–Feb25</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Table -->
+        <div class="sem-detail">
+            <table class="exam-table">
+                <thead>
+                <tr>
+                    <th>S.No.</th>
+
+                    <th>Subject</th>
+                    <th>Exam Date</th>
+                    <th>Venue/Time Slot/Access Key*</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for e in exams %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+
+
+                    <td>{{ e.course.coursename }}</td>
+                    <td>{{ e.exam_date }}</td>
+
+                    <td>
+                        {{ e.get_time_display }} / AccessKey:
+                        <b>{{ e.access_key }}</b>
+                    </td>
+                </tr>
+                {% endfor %}
+
+
+                </tbody>
+            </table>
+
+
+        </div>
+
+
+    </main>
+
+
+    {% endblock %}
+
+</div>
+
+{% block javascript %}
+<script src="{% static 'HeritenceApp/javascript/dashboard.js' %}"></script>
+{% endblock %}

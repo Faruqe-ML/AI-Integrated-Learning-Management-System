@@ -1,0 +1,20 @@
+{% load static %}
+
+
+ {% block navbar %}
+
+ <header class="topbar">
+    <div class="logo">
+        <img src="{% static 'HeritenceApp/images/logo.png' %}" alt="Zenith University Logo" class="logo-img">
+    </div>
+    <div class="title">
+        <span>Next <strong>Generation Learning</strong></span>
+    </div>
+    <div class="user">
+        <img src="{% static 'DashboardApp/images/pic.png' %}" alt="User Avatar">
+        <span>{{ student.first_name }}&nbsp;{{ student.last_name }}</span>
+    </div>
+</header>
+    {% endblock %}
+
+

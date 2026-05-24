@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Gen Learning</title>
+
+    <link rel="stylesheet" href="{% static 'HomepageApp/css/homepage.css' %}?v=123">
+    <link rel="stylesheet" href="{% static 'HomepageApp/css/choose.css' %}?v=123">
+    <link rel="stylesheet" href="{% static 'RegistrationApp/css/verify_otp.css' %}?v=123">
+
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1>Next Gen Learning</h1>
+        </div>
+        <div class="nav-links">
+            <a href="javascript:void(0)" onclick="openAuthPopup()" class="register-main-btn">
+                <i class="fas fa-user-plus"></i> Login / Register
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>{{ hero.title }}</h2>
+            <p>{{ hero.subtitle }}</p>
+            <br><br><br>
+            <a href="#featurecourse" class="btn-primary">
+                <i class="fas fa-graduation-cap"></i> {{ hero.button_text }}
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                {% for stat in stats %}
+                <div class="stat-card">
+                    <div class="stat-number">
+                        <span class="countup" data-target="{{ stat.value }}">0</span>
+                        {% if stat.suffix %}<span>{{ stat.suffix }}</span>{% endif %}
+                    </div>
+                    <div class="stat-label">
+                        <i class="{{ stat.class_c }}"></i> {{ stat.label }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Keywords Section -->
+    <div class="topic-container">
+        <h1>📚 trending topics · college course ads</h1>
+        <div class="sub">👇 click any topic — see how a college would advertise it</div>
+        <div class="keywords-grid">
+            {% for topic in trendingcourse %}
+                <button class="keyword-btn" onclick="loadPopup({{ topic.id }})">
+                    {{ topic.title }}
+                </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Featured courses -->
+    <section class="featured-courses" id="featurecourse">
+        <div class="container">
+            <div class="section-title">✨ <span>Featured</span> Courses</div>
+            <div class="marquee">
+                <div class="marquee-content">
+                    {% for course in courses %}
+                    <div class="course-card">
+                        <div class="course-img">
+                            <img src="{{ course.image.url }}" alt="Course Image"
+                                 style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="course-info">
+                            <h4>{{ course.title }}</h4>
+                            <p>{{ course.description }}</p>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> {{ course.duration }}</span>
+                                <span class="price">${{ course.price }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 LMS — Largest Learning Platform. All rights reserved.</p>
+        <p style="margin-top: 12px; font-size: 0.85rem;"><i class="fas fa-globe"></i> Empowering learners worldwide</p>
+    </div>
+</footer>
+
+<!-- Popup Overlay that will dynamically load includes -->
+<div id="authOverlay" class="popup-overlay">
+    <div class="popup-card">
+        <div class="popup-header">
+            <h3 id="popupTitle">Course Details</h3>
+            <button class="close-popup" onclick="closeAuth()">✕</button>
+        </div>
+        <div class="popup-body" id="popupBody">
+
+            <div style="text-align: center; padding: 2rem;">Loading...</div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<!-- ===== OVERLAY END ===== -->
+
+<script src="{% static 'HomepageApp/javascript/homepage.js' %}"></script>
+
+
+<script>
+
+
+
+    // Popup functions - FIXED
+    function loadPopup(courseId) {
+        fetch(`/popup/${courseId}/`)
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('popupBody').innerHTML = html;
+                document.getElementById('authOverlay').classList.add('active');
+                document.getElementById('popupTitle').innerHTML = '🎓 Course Details';
+            })
+            .catch(err => {
+                console.error('Failed to load popup:', err);
+                document.getElementById('popupBody').innerHTML = '<div style="text-align:center;padding:2rem;color:red;">Failed to load course details. Please try again.</div>';
+            });
+    }
+
+    function closeAuth() {
+        document.getElementById('authOverlay').classList.remove('active');
+    }
+
+
+
+function openAuthPopup() {
+    fetch('/choose/')
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('popupBody').innerHTML = html;
+            document.getElementById('authOverlay').classList.add('active');
+        })
+        .catch(err => console.error('Error loading popup:', err));
+}
+
+function closeAuth() {
+    document.getElementById('authOverlay').classList.remove('active');
+}
+
+
+
+function closeAuth() {
+    document.getElementById('authOverlay').classList.remove('active');
+}
+
+
+function openModal() {
+    document.getElementById("formModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("formModal").style.display = "none";
+}
+
+</script>
+</body>
+</html>

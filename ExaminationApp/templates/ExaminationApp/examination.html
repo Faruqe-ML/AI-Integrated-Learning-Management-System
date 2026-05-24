@@ -1,0 +1,62 @@
+{% extends "HeritenceApp/base.html" %}
+{% load static %}
+
+{% block base_css %}
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/main-content.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/sidebar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/examination.css' %}">
+
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/admitcardpopup.css' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+{% endblock %}
+
+{% block navbar %}
+{% include "HeritenceApp/navbar.html" %}
+{% endblock %}
+
+{% block Exam-header %}
+{% include "HeritenceApp/exam-header.html" %}
+{% endblock %}
+
+{% block Exam-instruction %}
+{% include "HeritenceApp/exam-instruction.html" %}
+{% endblock %}
+
+{% block Exam-main-content %}
+{% include "HeritenceApp/exam-main-content.html" %}
+{% endblock %}
+
+
+
+<div class="container">
+
+
+</div>
+
+{% block javascript %}
+<script>
+    const carouselData = [
+        {
+            image: "{% static 'HeritenceApp/images/img1.svg' %}",
+            title: "Internet Connectivity",
+            description: "Ensure stable internet connection"
+        },
+        {
+            image: "{% static 'HeritenceApp/images/image2.svg' %}",
+            title: "Don't Refresh",
+            description: "Do not refresh during exam"
+        },
+        {
+            image: "{% static 'HeritenceApp/images/img3.svg' %}",
+            title: "Auto Save",
+            description: "Responses are auto saved"
+        }
+    ];
+</script>
+<script src="{% static 'HeritenceApp/javascript/examination.js' %}"></script>
+
+{% endblock %}

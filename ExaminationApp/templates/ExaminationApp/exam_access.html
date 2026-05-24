@@ -1,0 +1,96 @@
+{% extends "HeritenceApp/base.html" %}
+{% load static %}
+
+{% block base_css %}
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/main-content.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/sidebar.css' %}">
+
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/admitcardpopup.css' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+{% endblock %}
+
+{% block navbar %}
+{% include "HeritenceApp/navbar.html" %}
+{% endblock %}
+
+
+<div class="container">
+
+
+    {% block sidebar %}
+    {% include "HeritenceApp/sidebar.html" %}
+    {% endblock %}
+
+
+    {% block Access-exam %}
+    <main class="main-content">
+        <!-- Welcome Banner -->
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h2>Welcome back, <span>{{ student.first_name }}</span>!</h2>
+                <p>Continue your learning journey with Zenith Digital Campus</p>
+            </div>
+            <div class="welcome-date">
+                <i class="far fa-calendar-alt"></i>
+                <script>
+                    document.write(new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
+                </script>
+            </div>
+        </div>
+
+
+        <div class="overlay">
+
+            <div class="modal">
+
+                <!-- Icon -->
+                <div class="icon">
+                    <span></span>
+                </div>
+
+                <!-- Text -->
+                <div class="content">
+
+                    {% if error %}
+                    <div style="color: white; background: #ff4d4f; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px;">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <p>Please Enter Your Access Key</p>
+
+                    <!-- FORM START -->
+                    <form method="POST" action="{% url 'ExaminationApp:grant_access' student.id %}">
+                        {% csrf_token %}
+
+                        <!-- Input Field (example: access key) -->
+                        <input type="text" name="access_key" placeholder="Enter Access Key" required
+                               style="width:100%; padding:10px; margin:15px 0; border-radius:8px; border:1px solid #ccc;">
+
+                        <!-- Buttons -->
+                        <div class="actions">
+                            <button type="submit" class="btn delete">Submit</button>
+
+                        </div>
+                    </form>
+                    <!-- FORM END -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    {% endblock %}
+
+</div>
+
+{% block javascript %}
+<script src="{% static 'HeritenceApp/javascript/dashboard.js' %}"></script>
+{% endblock %}

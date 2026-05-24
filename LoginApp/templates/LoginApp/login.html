@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Login | Zenith University</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'RegistrationApp/css/verify_otp.css' %}">
+    <link rel="stylesheet" href="{% static 'LoginApp/css/login.css' %}">
+
+</head>
+
+<body>
+
+<div class="login-container">
+    <!-- LEFT PANEL -->
+    <div class="login-left">
+        <div class="brand">
+            <h1 style="font-size: 48px;font-weight: 700;color: #ffffff;margin-bottom: 10px;letter-spacing: 1px;">
+                Next
+            </h1>
+
+            <h2 style="font-size: 28px;font-weight: 500;color: #f1f1f1;letter-spacing: 2px;">
+                Generation Learning
+            </h2>
+        </div>
+
+        <div class="media-area">
+            <img id="defaultImg" src="{% static 'LoginApp/images/student.avif' %}" alt="Login Illustration"/>
+            <video id="camera" autoplay playsinline></video>
+        </div>
+
+        <div id="cameraButtons" class="camera-buttons">
+            <button type="button" id="captureBtn" class="camera-btn">
+                <i class="fas fa-camera"></i> Capture & Login
+            </button>
+        </div>
+        <div id="captureStatus" class="capture-status"></div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-right">
+        <h1>Welcome back</h1>
+        <p>Login to access your dashboard and continue learning</p>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="{% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'LoginApp:login_view' %}" id="loginForm">
+            {% csrf_token %}
+
+
+            <input type="hidden" name="face_image" id="faceImageData">
+            <input type="hidden" name="login_type" id="loginType" value="email">
+
+            <div class="login-buttons">
+                <button type="button" class="btn mode-btn active" onclick="showMode('email')" id="emailModeBtn">
+                    <i class="fas fa-envelope"></i> Email
+                </button>
+                <button type="button" class="btn mode-btn" onclick="showMode('otp')" id="otpModeBtn">
+                    <i class="fas fa-key"></i> OTP
+                </button>
+                <button type="button" class="btn mode-btn" onclick="showMode('face')" id="faceModeBtn">
+                    <i class="fas fa-key"></i> Face
+                </button>
+
+            </div>
+
+            <!-- EMAIL LOGIN -->
+            <div id="emailBox">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Email ID / Form ID</label>
+                    <input type="email" name="email" id="emailInput" placeholder="Enter your email address">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" name="password" id="passwordInput" placeholder="Enter your password">
+                </div>
+            </div>
+
+            <!-- OTP LOGIN -->
+            <div id="otpBox" style="display:none;">
+                <div class="form-group">
+                    <label><i class="fas fa-phone-alt"></i> Email / Phone Number</label>
+                    <input type="text" name="otp_login" id="otpInput" placeholder="Enter email or phone number">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-arrow-right"></i> Continue
+            </button>
+        </form>
+
+
+        <button class="refer-btn" onclick="alert('🎁 Refer & Earn Program: Share with friends and get rewards!')">
+            <i class="fas fa-gift"></i> Refer & Earn
+        </button>
+    </div>
+
+    {% if otp_show %}
+    <div id="otp-overlay" style="display:flex;">
+        <div class="otp-box">
+            {% include "LoginApp/verify_otp2.html" %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+</div>
+
+
+<script>
+    window.onload = function () {
+      document.getElementById("otp-overlay").style.display = "flex";
+    };
+</script>
+
+
+<script src="{% static 'LoginApp/javascript/login.js' %}"></script>
+</body>
+</html>

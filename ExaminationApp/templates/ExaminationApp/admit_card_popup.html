@@ -1,0 +1,80 @@
+{% extends "HeritenceApp/base.html" %}
+{% load static %}
+
+{% block base_css %}
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/main-content.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/sidebar.css' %}">
+
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/admitcardpopup.css' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+{% endblock %}
+
+{% block navbar %}
+{% include "HeritenceApp/navbar.html" %}
+{% endblock %}
+
+
+<div class="container">
+
+
+    {% block sidebar %}
+    {% include "HeritenceApp/sidebar.html" %}
+    {% endblock %}
+
+
+    {% block Admit-card-popup %}
+    <main class="main-content">
+        <!-- Welcome Banner -->
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h2>Welcome back, <span>{{ student.first_name }}</span>!</h2>
+                <p>Continue your learning journey with Zenith Digital Campus</p>
+            </div>
+            <div class="welcome-date">
+                <i class="far fa-calendar-alt"></i>
+                <script>
+                    document.write(new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
+                </script>
+            </div>
+        </div>
+
+
+        <div class="overlay">
+
+            <div class="modal">
+
+                <!-- Icon -->
+                <div class="icon">
+                    <span></span>
+                </div>
+
+                <!-- Text -->
+                <div class="content">
+                    <h3>Warning!</h3>
+                    <p>Are you sure you want to generate your admit card?</p>
+
+                    <!-- Buttons -->
+                    <div class="actions">
+
+                        <a href="{% url 'ExaminationApp:admit_card' student.id %}" class="btn delete">Yes</a>
+                        <a href="{% url 'DashboardApp:dashboard' student.id %}" class="btn cancel">Cancel</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    {% endblock %}
+
+</div>
+
+{% block javascript %}
+<script src="{% static 'HeritenceApp/javascript/dashboard.js' %}"></script>
+{% endblock %}

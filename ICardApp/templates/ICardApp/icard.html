@@ -1,0 +1,139 @@
+{% extends "HeritenceApp/base.html" %}
+{% load static %}
+
+{% block base_css %}
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/main-content.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/sidebar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/icard.css' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+{% endblock %}
+
+{% block navbar %}
+{% include "HeritenceApp/navbar.html" %}
+{% endblock %}
+
+
+<div class="container">
+
+
+    {% block sidebar %}
+    {% include "HeritenceApp/sidebar.html" %}
+    {% endblock %}
+
+
+    {% block I-Card %}
+    <main class="main-content">
+        <!-- Welcome Banner -->
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h2>Welcome back, <span>{{ student.first_name }}</span>!</h2>
+                <p>Continue your learning journey with Zenith Digital Campus</p>
+            </div>
+            <div class="welcome-date">
+                <i class="far fa-calendar-alt"></i>
+                <script>
+                    document.write(new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
+                </script>
+            </div>
+        </div>
+
+
+        <div class="eicard-wrapper">
+            <div class="eicard">
+                <!-- Ribbon -->
+                <div class="ribbon">VERIFIED</div>
+
+                <!-- Card Header -->
+                <div class="card-header">
+                    <div class="university-badge">
+                        <div class="uni-logo">
+                            🎓
+                        </div>
+                        <div class="uni-name">
+                            <h3>ZENITH DIGITAL</h3>
+                            <h1>CAMPUS</h1>
+                        </div>
+                    </div>
+                    <div class="card-type">
+                        <h2>E-ICARD</h2>
+                    </div>
+
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+                    <!-- Photo -->
+                    <div class="photo-wrapper">
+                        {% if student.profile_image %}
+                        <img src="{{ student.profile_image.url }}" width="110" height="110" class="student-photo">
+                        {% else %}
+                        <img src="{% static 'DashboardApp/images/default.png' %}" width="110" height="110"
+                             class="student-photo">
+                        {% endif %}
+                    </div>
+
+                    <!-- Student Details -->
+                    <div class="student-details">
+                        <div class="detail-row">
+                            <div class="detail-icon">🆔</div>
+                            <div class="detail-label">Enrollment Number</div>
+                            <div class="detail-value">{{ student.enrollment_number }}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-icon">👤</div>
+                            <div class="detail-label">Full Name</div>
+                            <div class="detail-value">{{ student.first_name }} {{ student.last_name }}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-icon">📚</div>
+                            <div class="detail-label">Course</div>
+                            <div class="detail-value">{{ student.course }}</div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="detail-icon">📞</div>
+                            <div class="detail-label">Contact</div>
+                            <div class="detail-value">+91 {{ student.mobile }}</div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="detail-icon">📧</div>
+                            <div class="detail-label">E mail</div>
+                            <div class="detail-value"> {{ student.email }}</div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+
+                </div>
+
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="downloadCard()">
+                    📥 Download Card
+                </button>
+                <button class="btn btn-secondary" onclick="window.print()">
+                    🖨️ Print Card
+                </button>
+            </div>
+        </div>
+
+
+    </main>
+
+    {% endblock %}
+
+
+</div>
+
+{% block javascript %}
+<script src="{% static 'HeritenceApp/javascript/dashboard.js' %}"></script>
+{% endblock %}

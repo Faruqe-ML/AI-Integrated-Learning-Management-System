@@ -1,0 +1,27 @@
+{% load static %}
+{% block examNavbar %}
+
+
+
+
+ <header class="topbar">
+    <div class="logo">
+        <img src="{% static 'HeritenceApp/images/logo.png' %}" alt="Zenith University Logo" class="logo-img">
+    </div>
+    <div class="title">
+        <span>Next <strong>Generation Learning</strong></span>
+    </div>
+     <div class="test-time" style="margin-right: 150px;" >Test Time: <span id="timer_hr">01</span>:<span id="timer_min">59</span>:<span id="timer_sec">10</span></div>
+     <div class="right-head">
+
+         <button class="explore-btn" onclick="window.location.href='#'" >Finish test</button>
+    </div>
+    <div class="user">
+        <img src="{% static 'DashboardApp/images/pic.png' %}" alt="User Avatar">
+        <span>{{ student.first_name }}&nbsp;{{ student.last_name }}</span>
+    </div>
+
+
+
+</header>
+    {% endblock %}

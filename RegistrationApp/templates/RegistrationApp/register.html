@@ -1,0 +1,129 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    <link rel="stylesheet"
+          href="{% static 'RegistrationApp/css/register.css' %}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+
+        <div class="logo">
+            <img src="{% static 'RegistrationApp/images/logo.png' %}" alt="Logo">
+        </div>
+
+        <div class="image-container">
+
+            <img id="default-image"
+                 src="https://placehold.co/600x450/e9eff9/2c3e66?text=Student+Portrait">
+
+            <video id="video"
+                   autoplay
+                   playsinline
+                   muted
+                   style="display:none;">
+            </video>
+
+        </div>
+
+        <canvas id="canvas" style="display:none;"></canvas>
+
+        <div class="camera-controls">
+
+            <button type="button"
+                    class="cam-btn"
+                    id="capture-button">
+                📸 Capture
+            </button>
+
+            <button type="button"
+                    class="cam-btn"
+                    id="done-button"
+                    style="display:none;">
+                ✅ Done
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+        <h1>Student Admission Form</h1>
+
+        <form method="POST"
+              action="{% url 'RegistrationApp:submit_registration' %}">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="profile_image_base64"
+                   id="image-data">
+
+            <div class="row">
+                {{ form.first_name }}
+                {{ form.last_name }}
+
+            </div>
+
+            <div class="row">
+                {{ form.course }}
+            </div>
+
+            <div class="row">
+                {{ form.date_of_birth }}
+            </div>
+
+            <div class="row">
+                {{ form.street }}
+            </div>
+
+            <div class="row">
+                {{ form.city }}
+                {{ form.country }}
+            </div>
+
+            <div class="row">
+                {{ form.mobile }}
+            </div>
+
+            <div class="row">
+                {{ form.email }}
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Form
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if otp %}
+<div id="otp-overlay" style="display:flex;">
+    <div class="otp-box">
+        {% include "RegistrationApp/verify_otp.html" %}
+    </div>
+</div>
+{% endif %}
+
+<script src="{% static 'RegistrationApp/javascript/register.js' %}"></script>
+
+
+</body>
+</html>

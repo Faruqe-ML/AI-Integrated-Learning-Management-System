@@ -1,0 +1,106 @@
+{% load static %}
+
+{% block student-profile %}
+
+ <main class="main-content">
+        <!-- Welcome Banner -->
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h2>Welcome back, <span>{{ student.first_name }}</span>!</h2>
+                <p>Continue your learning journey with Next Generation Learning</p>
+            </div>
+            <div class="welcome-date">
+                <i class="far fa-calendar-alt"></i>
+                <script>
+                    document.write(new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
+                </script>
+            </div>
+        </div>
+
+
+         <!-- Content Section -->
+            <div class="profile-content">
+                <!-- Registration Status -->
+                <div class="status-badge">
+                    ✅ Registration Status: CONFIRMED
+                </div>
+
+                <!-- Information Grid -->
+                <div class="info-grid">
+                    <!-- Enrollment No -->
+                    <div class="info-card">
+                        <div class="info-label">📚 Enrollment Number</div>
+                        <div class="info-value">{{ student.enrollment_number }}</div>
+                    </div>
+
+                    <!-- Form No -->
+                    <div class="info-card">
+                        <div class="info-label">📝 Course</div>
+                        <div class="info-value">{{ student.course }}</div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="info-card">
+                        <div class="info-label">✉️ Email ID</div>
+                        <div class="info-value">{{ student.email }}</div>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="info-card">
+                        <div class="info-label">📱 Mobile Number</div>
+                        <div class="info-value">{{ student.mobile }}</div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="info-card">
+                        <div class="info-label">👤 Date Of Birth</div>
+                        <div class="info-value">{{ student.date_of_birth }}</div>
+                    </div>
+
+                    <!-- Semester -->
+                    <div class="info-card">
+                        <div class="info-label">📖 UserName</div>
+                        <div class="info-value">{{ student.username }}</div>
+                    </div>
+
+                    <!-- Program -->
+                    <div class="info-card">
+                        <div class="info-label">🎓 Password</div>
+                        <div class="info-value">{{ student.plain_password }}</div>
+                    </div>
+
+                    <!-- Payment Type -->
+                    <div class="info-card">
+                        <div class="info-label">💰 Payment Type</div>
+                        <div class="info-value">Installment</div>
+                    </div>
+
+                    <!-- Document Complete -->
+                    <div class="info-card">
+                        <div class="info-label">📄 Document Complete</div>
+                        <div class="info-value">
+                            <span class="doc-status">
+                                ✅ YES
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Major Section -->
+                <div class="major-section">
+                    <div class="major-label">🎯 MAJOR / SPECIALIZATION</div>
+                    <div class="major-value">Data Science</div>
+                    <div class="major-date">Opted On: 25 November 2024</div>
+                </div>
+            </div>
+
+
+        <!-- Print Button -->
+    <button class="print-btn" onclick="window.print()">
+        🖨️ Print Profile
+    </button>
+
+    </main>
+
+
+{% endblock %}

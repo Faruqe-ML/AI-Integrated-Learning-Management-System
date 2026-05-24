@@ -1,0 +1,71 @@
+
+
+{% block sidebar-course %}
+<aside class="sidebar">
+    <ul>
+
+        <li class="accordion">
+            <div class="accordion-header">
+                <a href="{% url 'DashboardApp:dashboard' student.id %}" style="text-decoration: none; color: inherit;">
+                    <span><i class="fas fa-id-card" style="margin-right: 10px;"></i>Home</span>
+                </a>
+
+            </div>
+            <ul class="accordion-content">
+
+            </ul>
+        </li>
+
+        <!-- Academics Accordion -->
+        <li class="accordion">
+            <div class="accordion-header">
+                <span><i class="fas fa-graduation-cap" style="margin-right: 10px;"></i> Course Syllabus </span>
+                <i class="fas fa-chevron-down accordion-arrow"></i>
+            </div>
+            <ul class="accordion-content">
+                <li>
+                    <a href="{% url 'CourseApp:syllabus' student.id course.id %}" style="text-decoration: none; color: inherit;">Syllabus</a>
+                </li>
+
+            </ul>
+        </li>
+
+        <!-- Amity Mail Accordion -->
+        <li class="accordion">
+            <div class="accordion-header">
+                <span><i class="fas fa-graduation-cap" style="margin-right: 10px;"></i> Course Material </span>
+                <i class="fas fa-chevron-down accordion-arrow"></i>
+            </div>
+            <ul class="accordion-content">
+                <li>
+                    <a href="{% url 'CourseApp:syllabusPDF' student.id course.id %}" style="text-decoration: none; color: inherit;">Course PDF</a>
+                </li>
+
+            </ul>
+        </li>
+
+        <li class="accordion">
+            {% for module in modules %}
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>
+                <i class="fas fa-graduation-cap" style="margin-right: 10px;"></i>
+                {{ module.module_title }}
+            </span>
+                    <i class="fas fa-chevron-down accordion-arrow"></i>
+                </div>
+                <ul class="accordion-content">
+                    {% for content in module.contents.all %}
+                    <li>
+                        <a href="{% url 'CourseApp:coursecontents' student.id course.id content.id%}">
+                            {{ content.title }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </li>
+    </ul>
+</aside>
+{% endblock %}

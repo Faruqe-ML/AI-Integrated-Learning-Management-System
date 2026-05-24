@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Website{% endblock %}</title>
+
+    {% block base_css %}{% endblock %}
+</head>
+
+<body>
+
+    {% block navbar %}{% endblock %}
+
+    <div class="layout">
+
+        {% block sidebar %}{% endblock %}
+        {% block sidebar-course %}{% endblock %}
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+            {% block mainpage %}{% endblock %}
+            {% block student-profile %}{% endblock %}
+            {% block mainCourseContent %}{% endblock %}
+            {% block syllabus %}{% endblock %}
+            {% block syllabusPDF %}{% endblock %}
+            {% block CourseContent %}{% endblock %}
+            {% block I-Card %}{% endblock %}
+            {% block Download %}{% endblock %}
+            {% block Admit-card %}{% endblock %}
+            {% block Admit-card-popup %}{% endblock %}
+            {% block Access-exam %}{% endblock %}
+            {% block Exam-ready %}{% endblock %}
+            {% block Exam-header %}{% endblock %}
+            {% block Exam-instruction %}{% endblock %}
+            {% block Exam-footer %}{% endblock %}
+            {% block Exam-main-content %}{% endblock %}
+            {% block Start-exam-left %}{% endblock %}
+
+
+        </main>
+
+    </div>
+
+    {% block javascript %}{% endblock %}
+
+    {% block sessionA %}{% endblock %}
+
+</body>
+</html>

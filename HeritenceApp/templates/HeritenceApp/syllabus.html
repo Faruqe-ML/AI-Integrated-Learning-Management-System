@@ -1,0 +1,107 @@
+
+{% load static %}
+
+{% block syllabus %}
+<main class="main-content">
+        <!-- Welcome Banner -->
+        <div class="welcome-section">
+            <div class="welcome-text">
+                <h2>Welcome back, <span>{{ student.first_name }}</span>!</h2>
+                <p>Continue your learning journey with Zenith Digital Campus</p>
+            </div>
+            <div class="welcome-date">
+                <i class="far fa-calendar-alt"></i>
+                <script>
+                    document.write(new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
+                </script>
+            </div>
+        </div>
+
+        <div class="breakdown-container">
+            <div class="breakdown-header">
+                <h3>
+                    Comprehensive Module Breakdown
+                </h3>
+
+            </div>
+
+            <div class="modules-grid">
+                <!-- Module I – Hadoop Ecosystem -->
+                {% for s in syllabus %}
+                <div class="module-break-card">
+                    <div class="card-head">
+
+
+                        <h4>{{ s.module1_title }}</h4>
+
+                    </div>
+                    <div class="topic-list-compact">
+                        <ul>
+                            {{ s.module1_content}}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module II – MapReduce & YARN -->
+                <div class="module-break-card">
+                    <div class="card-head">
+
+                        <h4>{{ s.module2_title }}</h4>
+                    </div>
+                    <div class="topic-list-compact">
+                        <ul>
+                            {{ s.module2_content}}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module III – Apache Pig -->
+                <div class="module-break-card">
+                    <div class="card-head">
+                        <h4>{{ s.module3_title }}</h4>
+                    </div>
+                    <div class="topic-list-compact">
+                        <ul>
+                           {{ s.module3_content}}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module IV – Hive & Sqoop -->
+                <div class="module-break-card">
+                    <div class="card-head">
+                        <h4>{{ s.module4_title }}</h4>
+                    </div>
+                    <div class="topic-list-compact">
+                        <ul>
+                            {{ s.module4_content}}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module V – Spark, NoSQL, Oozie (full coverage) -->
+                <div class="module-break-card">
+                    <div class="card-head">
+                        <span class="module-icon"></span>
+                        <h4>{{ s.module5_title }}</h4>
+                    </div>
+                    <div class="topic-list-compact">
+                        <ul>
+                            {{ s.module5_content}}
+                        </ul>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- optional extra note: separator + contextual detail (but keeping exactly the given content) -->
+            <div class="breakdown-footer">
+                <span>Complete reference — core internals for data engineering</span>
+
+            </div>
+        </div>
+
+
+    </main>
+
+{% endblock %}

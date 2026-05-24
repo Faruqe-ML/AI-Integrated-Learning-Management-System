@@ -1,0 +1,97 @@
+/* Container */
+.container1 {
+  display: flex;
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+/* Card */
+.card1 {
+  width: 560px;
+  padding: 25px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.9);
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Headings */
+.card1 h2 {
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* Icon */
+.icon1 {
+  font-size: 40px;
+  margin: 10px 0;
+}
+
+/* Text */
+.card1 p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.btn2 {
+  width: 200px;
+  padding: 10px;
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Login button */
+.login-btn {
+  background: linear-gradient(to right, #4facfe, #00c6ff);
+}
+
+.login-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Register button */
+.register-btn {
+  background: linear-gradient(to right, #43e97b, #38f9d7);
+}
+
+.register-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Small text */
+small {
+  display: block;
+  margin-top: 10px;
+  color: #777;
+}
+
+.overlay {
+    position: fixed;   /* THIS IS KEY */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: none;     /* hidden by default */
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+
+.popup {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+    max-width: 90%;
+    position: relative;
+}
+

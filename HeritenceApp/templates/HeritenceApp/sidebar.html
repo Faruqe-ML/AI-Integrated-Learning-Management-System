@@ -1,0 +1,118 @@
+{% load static %}
+
+{% block sidebar %}
+<aside class="sidebar">
+    <ul>
+
+        <li class="accordion">
+            <div class="accordion-header">
+               <a href="{% url 'DashboardApp:dashboard' student.id %}" style="text-decoration: none; color: inherit;">
+                    <span><i class="fas fa-id-card" style="margin-right: 10px;"></i>Home</span>
+                </a>
+            </div>
+            <ul class="accordion-content">
+            </ul>
+        </li>
+
+
+        <!-- Academics Accordion -->
+        <li class="accordion">
+            <div class="accordion-header">
+                <span><i class="fas fa-graduation-cap" style="margin-right: 10px;"></i> Academics</span>
+                <i class="fas fa-chevron-down accordion-arrow"></i>
+            </div>
+            <ul class="accordion-content">
+                <li>Paid Certificates</li>
+                <li>MarkSheet</li>
+                <li>SemesterBreakRequest</li>
+                <li>Course Structure Details</li>
+                <li>Visual Lab</li>
+                <li>Academic Calender / Live Classes</li>
+                <li>Book Dispatch Status</li>
+            </ul>
+        </li>
+
+        <!-- Amity Mail Accordion -->
+        <li class="accordion">
+            <div class="accordion-header">
+                <span><i class="fas fa-envelope" style="margin-right: 10px;"></i> Amity Mail</span>
+                <i class="fas fa-chevron-down accordion-arrow"></i>
+            </div>
+            <ul class="accordion-content">
+                <li><i class="fas fa-at"></i> {{ student.email }}</li>
+                <li><i class="fas fa-id-card"></i> {{ student.enrollment_number }}</li>
+            </ul>
+        </li>
+
+        <li class="accordion">
+            <div class="accordion-header">
+                    <span><i class="fas fa-certificate"
+                             style="margin-right: 10px;"></i> Industry Certificates (Paid)</span>
+
+            </div>
+            <ul class="accordion-content">
+
+            </ul>
+        </li>
+
+        <li class="accordion">
+            <div class="accordion-header">
+                <a href="{% url 'ICardApp:icard' student.id %}" style="text-decoration: none; color: inherit;">
+                    <span><i class="fas fa-id-card" style="margin-right: 10px;"></i>E-I Card</span>
+                </a>
+            </div>
+            <ul class="accordion-content">
+            </ul>
+        </li>
+
+        <li class="accordion">
+            <div class="accordion-header">
+                <a href="{% url 'DownloadApp:download' student.id %}" style="text-decoration: none; color: inherit;">
+                    <span><i class="fas fa-id-card" style="margin-right: 10px;"></i>Downloads</span>
+                </a>
+            </div>
+            <ul class="accordion-content">
+            </ul>
+        </li>
+
+        <!-- Examinations Accordion -->
+        <li class="accordion">
+            <div class="accordion-header">
+                <span><i class="fas fa-pen-alt" style="margin-right: 10px;"></i> Examinations</span>
+                <i class="fas fa-chevron-down accordion-arrow"></i>
+            </div>
+            <ul class="accordion-content">
+                <button type="button">
+                    <li>
+                        <a href="{% url 'ExaminationApp:admit_card_popup' student.id %}" style="text-decoration: none; color: inherit;">
+                            Generate Admit Card
+                        </a>
+                    </li>
+                </button>
+                <button type="button">
+                    <li>
+                        <a href="{% url 'ExaminationApp:exam_access' student.id %}" style="text-decoration: none; color: inherit;">
+                            Go To Exam
+                        </a>
+                    </li>
+                </button>
+                <li>Examination FAQ</li>
+                <li>Examination Schedule</li>
+            </ul>
+        </li>
+
+        <!-- SupportApp Accordion -->
+        <li class="accordion">
+            <div class="accordion-header">
+                <span><i class="fas fa-headset" style="margin-right: 10px;"></i> Support</span>
+                <i class="fas fa-chevron-down accordion-arrow"></i>
+            </div>
+            <ul class="accordion-content">
+                <li>Post Query</li>
+                <li>Change Password</li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+
+{% endblock %}

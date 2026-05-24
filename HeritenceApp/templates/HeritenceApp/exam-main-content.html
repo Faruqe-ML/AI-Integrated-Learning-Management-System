@@ -1,0 +1,78 @@
+{% load static %}
+{% block main-content %}
+<div class="content-wrapper">
+        <!-- Left Section -->
+        <div class="left-section">
+            <div class="greeting">
+                <h1>{{ exam.course.coursename }}</h1>
+
+                <h2>{{ student.first_name }} {{ student.last_name }}</h2>
+
+                <p>Prepare for your final examination</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-number">26</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Sections</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-number">120</div>
+                    <div class="stat-label">Minutes</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-primary"
+                        onclick="window.location.href='{% url 'ExaminationApp:start_exam' student.id exam.id %}'">
+                    <i class="fas fa-play"></i> Start Exam
+                </button>
+                <p>{{ exam.course.id }}</p>
+                <button class="btn-secondary" onclick="showInstructions()">
+                    <i class="fas fa-info-circle"></i> Instructions
+                </button>
+            </div>
+
+            <div style="margin-top: 20px; padding: 12px; background: #fff3e0; border-radius: 10px; border-left: 3px solid #e67e22;">
+                <p style="font-size: 0.75rem; color: #856404;">
+                    <i class="fas fa-info-circle"></i> Please ensure stable internet connection before starting
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Section - Carousel -->
+        <div class="right-section">
+            <div class="carousel-container">
+                <div class="carousel-slide" id="carouselSlide">
+                    <div class="slide-icon">
+                        <img src="{% static 'HeritenceApp/images/img1.svg' %}" alt="Slide" id="slideImage">
+                    </div>
+                    <h3 id="slideTitle">Internet Connectivity</h3>
+                    <p id="slideDesc">Ensure stable internet connection with minimum speed of 512 kbps</p>
+                </div>
+
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="carousel-dots" id="carouselDots">
+                        <div class="dot active" data-index="0"></div>
+                        <div class="dot" data-index="1"></div>
+                        <div class="dot" data-index="2"></div>
+                    </div>
+                    <button class="carousel-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

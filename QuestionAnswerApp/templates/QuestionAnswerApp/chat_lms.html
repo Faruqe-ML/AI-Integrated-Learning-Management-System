@@ -1,0 +1,76 @@
+{% extends "HeritenceApp/base.html" %}
+{% load static %}
+
+{% block base_css %}
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/main-content.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/sidebar.css' %}">
+<link rel="stylesheet" href="{% static 'HeritenceApp/css/questionanswer.css' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+{% endblock %}
+
+
+{% block navbar %}
+{% include "HeritenceApp/navbar.html" %}
+{% endblock %}
+
+
+{% block sidebar %}
+{% include "HeritenceApp/sidebar.html" %}
+{% endblock %}
+
+
+{% block content %}
+
+
+
+<div class="chat-container">
+
+    <div class="chat-box" id="chat-box">
+        <div class="bot">Bot:🤖 Hey {{ student.first_name }} {{ student.last_name }}!<br>
+    Welcome back to <b>Next Gen Learning</b> 🚀<br>
+    Ask me anything about college — admission, fees, hostel, placement, exams,
+            attendance, syllabus, transport, canteen, library, faculty, timetable,
+            scholarship, or leave application.
+            I'm here to help you with all your academic queries! ✨</div>
+    </div>
+
+    <input type="text" id="user-input" placeholder="Type your question...">
+    <button onclick="sendMessage()">Send</button>
+
+</div>
+
+{% endblock %}
+
+
+{% block javascript %}
+
+<script src="{% static 'HeritenceApp/javascript/dashboard.js' %}"></script>
+
+<script>
+
+
+function sendMessage() {
+
+    let msg = document.getElementById("user-input").value;
+    let chatBox = document.getElementById("chat-box");
+
+    chatBox.innerHTML += "<div class='user'>You: " + msg + "</div>";
+
+    fetch(`/ask_chat/?msg=${msg}`)
+    .then(res => res.json())
+    .then(data => {
+        chatBox.innerHTML += "<div class='bot'>Bot: " + data.response + "</div>";
+    });
+
+    document.getElementById("user-input").value = "";
+}
+
+</script>
+
+{% endblock %}

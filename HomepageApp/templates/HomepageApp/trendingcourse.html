@@ -1,0 +1,25 @@
+<div class="ad-wrapper">
+    <div class="ad-card">
+        <h2> {{ trendingcourse.title }}</h2>
+
+        <p class="tagline">{{ trendingcourse.heading }}</p>
+
+        <ul class="features">
+            {% if trendingcourse.point1 %}
+            <li> {{ trendingcourse.point1 }}</li>
+            {% endif %}
+            {% if trendingcourse.point2 %}
+            <li> {{ trendingcourse.point2 }}</li>
+            {% endif %}
+            {% if trendingcourse.point3 %}
+            <li> {{ trendingcourse.point3 }}</li>
+            {% endif %}
+            {% if trendingcourse.point4 %}
+            <li> {{ trendingcourse.point4 }}</li>
+            {% endif %}
+        </ul>
+
+
+
+    </div>
+</div>

@@ -1,0 +1,254 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+}
+.left-head {
+    display: flex;
+    align-items: center;
+}
+.right-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.container {
+    display: flex;
+    height: calc(100vh - 60px);
+}
+
+/* LEFT PANEL */
+
+.left-panel {
+    width: 50%;
+    padding: 30px;
+}
+
+/* Section bar */
+
+.section-bar {
+
+    height: 40px;
+    display: flex;
+    margin-top: 0;
+    background:#e9eef5;
+}
+
+.section-bar select {
+    padding: 4px 20px;
+    font-size: 14px;
+    height: 30px;
+    align-items: center;
+    margin-top: 5px;
+}
+
+
+
+.page-buttons button {
+    margin: 0 3px;
+    padding: 4px 10px;
+    border: 2px solid gray;
+
+}
+
+.page-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.attempt-text {
+    margin-top: 0px;
+    font-size: 13px;
+
+   position: absolute;      /* instead of absolute */
+    margin-left: 550px;       /* adjustable spacing */
+    margin-top: 40px;
+    background-color: #e9eef5;
+
+    width: 150px;
+    text-align: center;
+    border-radius: 0px 0px 70px 70px;
+
+}
+
+/* Question */
+
+.question-box h2 {
+    margin-top: 20px;
+}
+
+.revisit {
+    font-size: 14px;
+    margin-top: 10px;
+    display: block;
+}
+
+.question-text {
+    margin-top: 15px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ---------------- RIGHT PANEL ------------------ */
+
+.right-panel {
+    width: 50%;
+    padding: 30px;
+    border-left: 1px solid #ddd;
+}
+
+.response-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.clear-text {
+    float: right;
+    font-size: 14px;
+    color: #444;
+    cursor: pointer;
+}
+
+.editor {
+
+    margin-top: 40px;
+    position: relative;
+}
+
+.toolbar {
+
+    padding: 5px;
+}
+
+.toolbar button {
+    padding: 5px 8px;
+    margin-right: 3px;
+}
+
+textarea {
+    width: 100%;
+    height: 200px;
+    border: none;
+    padding: 10px;
+    outline: none;
+}
+
+.word-count {
+    text-align: right;
+    padding: 10px;
+    font-size: 13px;
+    color: #555;
+    background-color: #dddddd;
+}
+
+.arrow-btn {
+    position: absolute;
+    right: -45px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px 15px;
+
+    color: white;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 15px;
+    background: #f1f1f1;
+    text-align: center;
+    font-size: 14px;
+    color: #444;
+}
+
+.container-editor {
+
+    width: 100vmin;
+    padding: 20px 30px;
+
+
+    left: 40%;
+    top: 50%;
+    border: 2px solid gray;
+
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+button {
+    height: 28px;
+    width: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 3px;
+    border: none;
+    background-color: #ffffff;
+    outline: none;
+    color: #020929;
+}
+
+select {
+    padding: 7px;
+    border: 1px solid #020929 ;
+    border-radius: 3px;
+}
+
+.options label,
+.options select {
+    font-family: "Poppins", sans-serif;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+input[type="color"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    width: 40px;
+    height: 28px;
+    border: none;
+    cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border-radius: 15px;
+    box-shadow: 0 0 0 2px #ffffff , 0 0 0 3px #020929;
+}
+
+input[type="color"]::-moz-color-swatch {
+    border-radius: 15px;
+    box-shadow: 0 0 0 2px #ffffff , 0 0 0 3px #020929;
+}
+
+.nav-btn-only.active {
+    background: #007bff !important;
+    color: white !important;
+    border-color: #007bff !important;
+}
+
+.answer-box {
+    margin-top: 10px;
+    border: 1px solid #dddddd;
+    padding: 20px;
+    height: 35vh;
+    overflow-y: auto; /* scroll if content exceeds height */
+    background-color: #fff; /* optional for better visibility */
+}
+
+.active {
+    background-color: #e0e9ff;
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="Component_191_1" width="250" height="250" viewBox="0 0 250 250">
+    <defs>
+        <filter id="Path_49210" width="33.906" height="35.906" x="52.047" y="149.922" filterUnits="userSpaceOnUse">
+            <feOffset dy="2"/>
+            <feGaussianBlur result="blur"/>
+            <feFlood flood-opacity=".161"/>
+            <feComposite in2="blur" operator="in"/>
+            <feComposite in="SourceGraphic"/>
+        </filter>
+        <style>
+            .cls-6{fill:#c4cdd5}.cls-7{fill:#dfe3e8}.cls-8{fill:#fff}
+        </style>
+    </defs>
+    <path id="Rectangle_4452" fill="rgba(255,255,255,0)" d="M0 0H250V250H0z"/>
+    <g id="Group_57718" transform="translate(35.151 51.848)">
+        <ellipse id="Ellipse_482" cx="89.85" cy="4.943" opacity="0.154" rx="89.85" ry="4.943" transform="translate(0 163.071)"/>
+        <g id="Group_57721" transform="translate(.001)">
+            <text id="_F5" fill="#454f5b" font-family="Roboto-Bold, Roboto" font-size="69px" font-weight="700" letter-spacing="0.019em" transform="translate(55.848 84.152)">
+                <tspan x="0" y="22">F5</tspan>
+            </text>
+            <g id="Group_57723">
+                <g id="iconfinder_floppy_285657" transform="translate(22.46)">
+                    <path id="Path_49142" fill="#1f262f" d="M3 1037.4v82.723a16.569 16.569 0 0 0 16.545 16.544h115.812a16.567 16.567 0 0 0 16.545-16.544V1037.4z" transform="translate(-3 -987.766)"/>
+                    <path id="Path_49143" fill="#454f5b" d="M19.545 3A16.544 16.544 0 0 0 3 19.545v107.54a16.542 16.542 0 0 0 16.545 16.545h115.812a16.54 16.54 0 0 0 16.543-16.546V27.817L127.084 3H19.545z" transform="translate(-3 -3)"/>
+                    <path id="Path_49144" d="M6 3v33.089a16.544 16.544 0 0 0 16.545 16.545h66.178a16.542 16.542 0 0 0 16.545-16.545V3z" class="cls-6" transform="translate(18.817 -3)"/>
+                    <path id="Path_49145" d="M22.545 1041.4A16.568 16.568 0 0 0 6 1057.944v41.361h99.267v-41.361a16.566 16.566 0 0 0-16.544-16.544H22.545z" class="cls-7" transform="translate(18.817 -958.677)"/>
+                    <path id="Rectangle_4395" d="M0 0H99.302V8.791H0z" class="cls-6" transform="translate(24.519 140.109)"/>
+                    <path id="Path_49146" d="M7 1031.4v24.817a16.569 16.569 0 0 0 16.545 16.544h49.633a16.567 16.567 0 0 0 16.545-16.544V1031.4z" class="cls-7" transform="translate(26.089 -1031.4)"/>
+                    <path id="Path_49147" d="M8 4v16.545a8.272 8.272 0 0 0 8.272 8.272h16.545a8.274 8.274 0 0 0 8.272-8.272V4H8z" class="cls-8" transform="translate(33.361 4.273)"/>
+                    <g id="Group_57642" transform="translate(41.682)">
+                        <path id="Rectangle_4396" d="M0 0H66.202V8.582H0z" class="cls-8" transform="translate(0 99.302)"/>
+                        <path id="Rectangle_4397" d="M0 0H66.202V8.582H0z" class="cls-8" transform="translate(0 115.24)"/>
+                        <path id="Rectangle_4398" d="M0 0H33.101V8.582H0z" class="cls-7"/>
+                    </g>
+                </g>
+                <g id="Group_57643" transform="translate(0 79.969)">
+                    <circle id="Ellipse_473" cx="34" cy="34" r="34" fill="#cb9c54" transform="translate(-.152 3.183)"/>
+                    <ellipse id="Ellipse_474" cx="34" cy="33.5" fill="#e8a133" rx="34" ry="33.5" transform="translate(-.152 .183)"/>
+                    <g filter="url(#Path_49210)" transform="translate(-35.15 -131.82)">
+                        <path id="Path_49210-2" d="M7.842-21.514L4.988-18.66a1.641 1.641 0 0 0 1.16 2.8h9.164a1.641 1.641 0 0 0 1.641-1.64v-9.164a1.641 1.641 0 0 0-2.8-1.16l-2.441 2.441A16.9 16.9 0 0 0 0-30.078a16.958 16.958 0 0 0-16.659 13.8.82.82 0 0 0 .807.969h3.917a.822.822 0 0 0 .8-.626A11.5 11.5 0 0 1-.01-24.609a11.4 11.4 0 0 1 7.852 3.095zm-23.155 11.123a1.641 1.641 0 0 0-1.64 1.641V.414a1.641 1.641 0 0 0 2.8 1.16l2.441-2.441A16.9 16.9 0 0 0 0 3.828a16.958 16.958 0 0 0 16.659-13.8.82.82 0 0 0-.807-.969h-3.917a.822.822 0 0 0-.8.626A11.5 11.5 0 0 1 .011-1.641a11.4 11.4 0 0 1-7.853-3.1l2.854-2.849a1.641 1.641 0 0 0-1.16-2.8z" class="cls-8" transform="translate(69 180)"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

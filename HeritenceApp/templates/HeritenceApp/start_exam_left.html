@@ -1,0 +1,136 @@
+{% load static %}
+{% block exam_start_left %}
+<div class="wrapper">
+    <!-- Your existing left-section -->
+    <div class="left-section">
+        <div class="hi-text">
+            <p>Hi, {{student.first_name}} {{student.last_name}}</p>
+            <h2>Welcome to</h2>
+            <h1>Mock Sep 2025</h1>
+        </div>
+
+        <div class="details" style="margin-top: 50px; margin-left: 40px;">
+            <p><strong>Question count:</strong></p>
+            <p><strong>Section count:</strong></p>
+            <p><strong>Test duration:</strong></p>
+        </div>
+        <div class="details" style="margin-top: 10px; margin-left: 40px;">
+            <p>26 Questions</p>
+            <p style="margin-left: 27px;">3 Sections</p>
+            <p style="margin-left: 35px;">120 Minutes</p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+        <h3 class="ready">All done. Ready to start? <span id="timer">60</span><span> sec</span></h3>
+        <p class="select">Select the section you would like to attempt first and then click on Start Test button.</p>
+
+        <!-- REMOVED the form wrapper - we'll use JavaScript instead -->
+        <div id="sectionForm">
+
+
+            <table class="section-table">
+                <tr>
+                    <th>SECTION NAME</th>
+                    <th>NO. OF QUESTIONS</th>
+                    <th>DURATION</th>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="section" value="A" checked> Section A</td>
+                    <td>4 Questions</td>
+                    <td>Untimed Section*</td>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="section" value="B"> Section B</td>
+                    <td>2 Questions</td>
+                    <td>Untimed Section*</td>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="section" value="C"> Section C</td>
+                    <td>20 Questions</td>
+                    <td>Untimed Section*</td>
+                </tr>
+            </table>
+
+            <p class="note">
+                * Untimed: These sections are without any specific time limit.
+                You can answer these sections within the total assessment time limit.
+            </p>
+
+            <button class="start-btn" type="button" onclick="showOverlay()">
+                Start Test
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- OVERLAY (Always in HTML but hidden by default) -->
+<div id="authOverlay" style="display: none;">
+    <div class="card1">
+        <h2>Are You Ready For Exam !!!</h2>
+        <h3 id="selectedSection">Section A</h3>
+
+        <form method="POST" id="examForm"
+              action="{% url 'ExaminationApp:startSession' student.id exam.id 'A' %}">
+            {% csrf_token %}
+            <input type="hidden" name="section" id="sectionInput" value="A">
+            <button class="btn2 login-btn" type="submit" >
+                Proceed
+            </button>
+        </form>
+
+        <button class="btn2 cancel-btn" onclick="hideOverlay()" style="margin-top: 10px; background-color: #f44336;">
+            Cancel
+        </button>
+    </div>
+</div>
+
+<script>
+    function showOverlay() {
+        // Get selected section
+        const selectedRadio = document.querySelector('input[name="section"]:checked');
+        const selectedValue = selectedRadio ? selectedRadio.value : 'A';
+
+        // Get section name
+        let sectionName = '';
+        if (selectedValue === 'A') sectionName = 'Section A';
+        else if (selectedValue === 'B') sectionName = 'Section B';
+        else if (selectedValue === 'C') sectionName = 'Section C';
+
+        // Update overlay content
+        document.getElementById('selectedSection').textContent = sectionName;
+        document.getElementById('sectionInput').value = selectedValue;
+
+        // Update form action URL with selected section
+        const form = document.getElementById('examForm');
+        const baseUrl = "{% url 'ExaminationApp:startSession' student.id exam.id 'PLACEHOLDER' %}";
+        form.action = baseUrl.replace('PLACEHOLDER', selectedValue);
+
+        // Show overlay
+        document.getElementById('authOverlay').style.display = 'flex';
+
+        // Prevent body scrolling
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideOverlay() {
+        document.getElementById('authOverlay').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close overlay when clicking outside
+    document.addEventListener('DOMContentLoaded', function() {
+        const overlay = document.getElementById('authOverlay');
+        if (overlay) {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    hideOverlay();
+                }
+            });
+        }
+    });
+</script>
+
+
+{% endblock %}

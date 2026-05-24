@@ -1,0 +1,341 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Exam UI</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'ExaminationApp/css/sectionC.css' %}">
+    <link rel="stylesheet" href="{% static 'HeritenceApp/css/navbar.css' %}">
+</head>
+
+<body>
+
+
+{% include 'HeritenceApp/examNavbar.html' %}
+<div class="section-bar">
+            <select id="sectionSelect">
+        <option value="{% url 'ExaminationApp:startSession' student.id exam.id 'A' %}" {% if current_section == 'A' %}selected{% endif %} >
+        1. Section A
+        </option>
+
+        <option value="{% url 'ExaminationApp:startSession' student.id exam.id 'B' %}" {% if current_section == 'B' %}selected{% endif %} >
+        2. Section B
+        </option>
+
+        <option value="{% url 'ExaminationApp:startSession' student.id exam.id 'C' %}" {% if current_section == 'C' %}selected{% endif %} >
+        3. Section C
+        </option>
+    </select>
+
+            <!-- Question Buttons -->
+            <div class="btn-container">
+                <i class="fa-solid fa-angle-left" id="left-arrow" style="margin-right: 20px;"></i>
+                <div class="page-buttons">
+
+                <button id="btn-1" class="option-btn btn">1</button>
+                <button id="btn-2" class="option-btn btn">2</button>
+                <button id="btn-3" class="option-btn btn">3</button>
+                <button id="btn-4" class="option-btn btn">4</button>
+                <button id="btn-5" class="option-btn btn">5</button>
+                <button id="btn-6" class="option-btn btn">6</button>
+                <button id="btn-7" class="option-btn btn">7</button>
+                <button id="btn-8" class="option-btn btn">8</button>
+                <button id="btn-9" class="option-btn btn">9</button>
+                <button id="btn-10" class="option-btn btn">10</button>
+                <button id="btn-11" class="option-btn btn">11</button>
+                <button id="btn-12" class="option-btn btn">12</button>
+                <button id="btn-13" class="option-btn btn">13</button>
+                <button id="btn-14" class="option-btn btn">14</button>
+                <button id="btn-15" class="option-btn btn">15</button>
+                <button id="btn-16" class="option-btn btn">16</button>
+                <button id="btn-17" class="option-btn btn">17</button>
+                <button id="btn-18" class="option-btn btn">18</button>
+                <button id="btn-19" class="option-btn btn">19</button>
+                <button id="btn-20" class="option-btn btn">20</button>
+
+
+            </div>
+            <i class="fa-solid fa-angle-right" id="right-arrow" style="margin-left: 20px;"></i>
+
+            </div>
+
+            <div class="attempt-text">Attempted: 0/20</div>
+        </div>
+
+<!-- MAIN BODY -->
+<div class="container">
+
+    <!-- LEFT QUESTION AREA -->
+    <div class="left-panel">
+
+        <!-- SECTION SELECT -->
+
+
+        <!-- QUESTION TEXT -->
+        <div  class="question-box">
+            <h2 id="ques">Question 1</h2>
+
+            <label class="revisit"><input type="checkbox"> Revisit Later</label>
+
+            <p id="q0" class="question-text">{{ questions.0.question }}</p>
+            <p id="q1" style="display:none;" class="question-text">{{ questions.1.question }}</p>
+            <p id="q2" style="display:none;" class="question-text">{{ questions.2.question }}</p>
+            <p id="q3" style="display:none;" class="question-text">{{ questions.3.question }}</p>
+            <p id="q4" style="display:none;" class="question-text">{{ questions.4.question }}</p>
+            <p id="q5" style="display:none;" class="question-text">{{ questions.5.question }}</p>
+            <p id="q6" style="display:none;" class="question-text">{{ questions.6.question }}</p>
+            <p id="q7" style="display:none;" class="question-text">{{ questions.7.question }}</p>
+            <p id="q8" style="display:none;" class="question-text">{{ questions.8.question }}</p>
+            <p id="q9" style="display:none;" class="question-text">{{ questions.9.question }}</p>
+            <p id="q10" style="display:none;" class="question-text">{{ questions.10.question }}</p>
+            <p id="q11" style="display:none;" class="question-text">{{ questions.11.question }}</p>
+            <p id="q12" style="display:none;" class="question-text">{{ questions.12.question }}</p>
+            <p id="q13" style="display:none;" class="question-text">{{ questions.13.question }}</p>
+            <p id="q14" style="display:none;" class="question-text">{{ questions.14.question }}</p>
+            <p id="q15" style="display:none;" class="question-text">{{ questions.15.question }}</p>
+            <p id="q16" style="display:none;" class="question-text">{{ questions.16.question }}</p>
+            <p id="q17" style="display:none;" class="question-text">{{ questions.17.question }}</p>
+            <p id="q18" style="display:none;" class="question-text">{{ questions.18.question }}</p>
+            <p id="q19" style="display:none;" class="question-text">{{ questions.19.question }}</p>
+
+
+        </div>
+    </div>
+
+    <!-- RIGHT RESPONSE AREA -->
+    <div class="right-panel">
+
+        <div class="response-title">Select an  option</div>
+        <div class="clear-text">⚠ Clear Text Response</div>
+
+        <!-- EDITOR BOX -->
+       <div class="option-div" id="options0">
+    <label class="option"><input type="radio" name="q0"> {{ questions.0.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.0.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.0.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.0.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options1" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.1.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.1.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.1.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.1.option4 }}</label>
+        </div>
+         <div class="option-div" id="options2" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.2.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.2.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.2.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.2.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options3" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.3.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.3.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.3.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.3.option4 }}</label>
+        </div>
+         <div class="option-div" id="options4" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.4.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.4.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.4.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.4.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options5" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.5.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.5.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.5.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.5.option4 }}</label>
+        </div>
+         <div class="option-div" id="options6" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.6.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.6.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.6.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.6.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options7" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.7.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.7.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.7.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.7.option4 }}</label>
+        </div>
+         <div class="option-div" id="options8" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.8.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.8.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.8.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.8.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options9" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.9.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.9.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.9.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.9.option4 }}</label>
+        </div>
+         <div class="option-div" id="options10" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.10.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.10.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.10.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.10.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options11" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.11.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.11.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.11.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.11.option4 }}</label>
+        </div>
+         <div class="option-div" id="options12" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.12.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.12.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.12.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.12.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options13" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.13.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.13.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.13.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.13.option4 }}</label>
+        </div>
+         <div class="option-div" id="options14" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.14.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.14.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.14.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.14.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options15" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.15.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.15.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.15.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.15.option4 }}</label>
+        </div>
+         <div class="option-div" id="options16" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.16.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.16.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.16.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.16.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options17" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.17.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.17.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.17.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.17.option4 }}</label>
+        </div>
+         <div class="option-div" id="options18" style="display:none;">
+    <label class="option"><input type="radio" name="q0"> {{ questions.18.option1 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.18.option2 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.18.option3 }}</label>
+    <label class="option"><input type="radio" name="q0"> {{ questions.18.option4 }}</label>
+        </div>
+
+        <div class="option-div" id="options19" style="display:none;">
+    <label class="option"><input type="radio" name="q1"> {{ questions.19.option1 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.19.option2 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.19.option3 }}</label>
+    <label class="option"><input type="radio" name="q1"> {{ questions.19.option4 }}</label>
+        </div>
+
+        <button class="arrow-btn"> → </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    Need Help? Contact us (Please add country code while dialing)
+    📞 +91 88263-34455 &nbsp;&nbsp; 📞 +91 88263-34455
+</footer>
+  <script src="{% static 'ExaminationApp/javascript/sectionC.js' %}"></script>
+<script src="{% static 'HeritenceApp/javascript/examNavbar.js' %}"></script>
+
+<script>
+
+</script>
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const buttons = document.querySelectorAll(".option-btn");
+    const ques = document.getElementById("ques");
+    const leftArrow = document.getElementById("left-arrow");
+    const rightArrow = document.getElementById("right-arrow");
+
+    const total = buttons.length;
+    let current = 0;
+
+    // ---------------- SHOW QUESTION ----------------
+    function showQuestion(index) {
+
+        // update heading
+        ques.innerText = "Question " + (index + 1);
+
+        // hide all questions + options
+        for (let i = 0; i < total; i++) {
+
+            const q = document.getElementById("q" + i);
+            const opt = document.getElementById("options" + i);
+
+            if (q) q.style.display = "none";
+            if (opt) opt.style.display = "none";
+        }
+
+        // show current question + options
+        const activeQ = document.getElementById("q" + index);
+        const activeOpt = document.getElementById("options" + index);
+
+        if (activeQ) activeQ.style.display = "block";
+        if (activeOpt) activeOpt.style.display = "block";
+    }
+
+    // ---------------- ACTIVE BUTTON ----------------
+    function setActiveButton(index) {
+        buttons.forEach(btn => btn.classList.remove("active"));
+        if (buttons[index]) {
+            buttons[index].classList.add("active");
+        }
+    }
+
+    // ---------------- INIT ----------------
+    showQuestion(current);
+    setActiveButton(current);
+
+    // ---------------- BUTTON CLICK ----------------
+    buttons.forEach((btn, index) => {
+        btn.addEventListener("click", () => {
+            current = index;
+            showQuestion(current);
+            setActiveButton(current);
+        });
+    });
+
+    // ---------------- RIGHT ARROW ----------------
+    rightArrow?.addEventListener("click", () => {
+        if (current < total - 1) {
+            current++;
+            showQuestion(current);
+            setActiveButton(current);
+        }
+    });
+
+    // ---------------- LEFT ARROW ----------------
+    leftArrow?.addEventListener("click", () => {
+        if (current > 0) {
+            current--;
+            showQuestion(current);
+            setActiveButton(current);
+        }
+    });
+
+});
+</script>
+</body>
+</html>

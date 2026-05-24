@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Exam UI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'ExaminationApp/css/sectionA.css' %}">
+    <link rel="stylesheet" href="{% static 'HeritenceApp/css/navbar.css' %}">
+
+</head>
+<body>
+
+{% include 'HeritenceApp/examNavbar.html' %}
+<div class="section-bar">
+    <select id="sectionSelect">
+    <option value="{% url 'ExaminationApp:startSession' student.id exam.id 'A' %}" {% if current_section == 'A'%}selected{% endif %}
+       >
+        1. Section A
+    </option>
+
+    <option value="{% url 'ExaminationApp:startSession' student.id exam.id 'B' %}" {% if current_section == 'B'%}selected{% endif %}
+       >
+        2. Section B
+    </option>
+
+    <option value="{% url 'ExaminationApp:startSession' student.id exam.id 'C' %}" {% if current_section == 'C'%}selected{% endif %}
+       >
+        3. Section C
+    </option>
+</select>
+
+
+    <!-- Question Buttons -->
+    <div class="page-buttons">
+        <i class="fa-solid fa-angle-left" id="left-arrow"></i>
+        <button id="btn-1" class="option-btn nav-btn-only">1</button>
+        <button id="btn-2" class="option-btn nav-btn-only">2</button>
+        <button id="btn-3" class="option-btn nav-btn-only">3</button>
+        <button id="btn-4" class="option-btn nav-btn-only">4</button>
+        <i class="fa-solid fa-angle-right" id="right-arrow"></i>
+        <i class="fa-solid fa-calculator"></i>
+    </div>
+
+    <div id="q0" style="display:none;">{{ questions.0.question }}</div>
+    <div id="q1" style="display:none;">{{ questions.1.question }}</div>
+    <div id="q2" style="display:none;">{{ questions.2.question }}</div>
+    <div id="q3" style="display:none;">{{ questions.3.question }}</div>
+
+    <div class="attempt-text" id="attempted-count">Attempted: 0/4</div>
+</div>
+
+<!-- MAIN BODY -->
+<div class="container">
+
+    <!-- LEFT QUESTION AREA -->
+    <div class="left-panel">
+
+        <!-- SECTION SELECT -->
+
+
+        <!-- QUESTION TEXT -->
+        <div class="question-box">
+            <h2 id="ques">Question 1</h2>
+
+            <label class="revisit"><input type="checkbox"> Revisit Later</label>
+
+            <div id="question-text">
+                {{ questions.0.question }}
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT RESPONSE AREA -->
+    <div class="right-panel">
+
+        <div class="response-title">Enter your Response</div>
+        <div class="clear-text" id="clear-text-btn">⚠ Clear Text Response</div>
+
+        <!-- EDITOR BOX -->
+        <div class="editor">
+            <div class="container-editor">
+                <div class="options">
+                    <button id="bold" class="option-button format">
+                        <i class="fa-solid fa-bold"></i>
+                    </button>
+                    <button id="italic" class="option-button format">
+                        <i class="fa-solid fa-italic"></i>
+                    </button>
+                    <button id="underline" class="option-button format">
+                        <i class="fa-solid fa-underline"></i>
+                    </button>
+                    <button id="strikethrough" class="option-button format">
+                        <i class="fa-solid fa-strikethrough"></i>
+                    </button>
+                    <button id="superscript" class="option-button format">
+                        <i class="fa-solid fa-superscript"></i>
+                    </button>
+                    <button id="subscript" class="option-button format">
+                        <i class="fa-solid fa-subscript"></i>
+                    </button>
+                    <button id="insertOrderList" class="option-button">
+                        <div class="fa-solid fa-list-ol"></div>
+                    </button>
+                    <button id="insertUnorderedList" class="option-button">
+                        <i class="fa-solid fa-list"></i>
+                    </button>
+                    <button id="undo" class="option-button">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                    <button id="redo" class="option-button">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                    <button id="createLink" class="adv-option-button">
+                        <i class="fa fa-link"></i>
+                    </button>
+                    <button id="unlink" class="option-button">
+                        <i class="fa fa-unlink"></i>
+                    </button>
+                    <button id="justiyfyLeft" class="option-button align">
+                        <i class="fa-solid fa-align-left"></i>
+                    </button>
+                    <button id="justiyfyCenter" class="option-button align">
+                        <i class="fa-solid fa-align-center"></i>
+                    </button>
+                    <button id="justiyfyRight" class="option-button align">
+                        <i class="fa-solid fa-align-right"></i>
+                    </button>
+                    <button id="justiyfyFull" class="option-button align">
+                        <i class="fa-solid fa-align-justify"></i>
+                    </button>
+                    <button id="indent" class="option-button spacing">
+                        <i class="fa-solid fa-indent"></i>
+                    </button>
+                    <button id="outdent" class="option-button spacing">
+                        <i class="fa-solid fa-outdent"></i>
+                    </button>
+
+                    <select id="formatblock" class="adv-option-button">
+                        <option value="H1">H1</option>
+                        <option value="H2">H2</option>
+                        <option value="H3">H3</option>
+                        <option value="H4">H4</option>
+                        <option value="H5">H5</option>
+                        <option value="H6">H6</option>
+                    </select>
+
+                    <select name="" id="font-name" class="adv-option-button"></select>
+                    <select name="" id="font-size" class="adv-option-button"></select>
+
+                </div>
+
+                <div id="answer-0" class="answer-box" contenteditable="true"></div>
+                <div id="answer-1" class="answer-box" contenteditable="true" style="display:none;"></div>
+                <div id="answer-2" class="answer-box" contenteditable="true" style="display:none;"></div>
+                <div id="answer-3" class="answer-box" contenteditable="true" style="display:none;"></div>
+            </div>
+
+            <div class="word-count1" id="word-count">Total Words: 0</div>
+
+            <button class="arrow-btn"> →</button>
+
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    Need Help? Contact us (Please add country code while dialing)
+    📞 +91 88263-34455 &nbsp;&nbsp; 📞 +91 88263-34455
+</footer>
+<script src="{% static 'ExaminationApp/javascript/sectionA.js' %}"></script>
+<script src="{% static 'HeritenceApp/javascript/examNavbar.js' %}"></script>
+
+
+<script>
+const sectionSelect = document.getElementById('sectionSelect');
+    sectionSelect.addEventListener('change', function() {
+        const url = this.value;   // get the URL of the selected section
+        if (url) {
+            window.location.href = url; // redirect to that section
+        }
+    });
+</script>
+
+</body>
+</html>
